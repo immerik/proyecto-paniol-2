@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notebooks</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header>
+    <img src="../img/logo de la escuela.png" alt="Logo de la escuela">
+    <h1>Sistema Pañol</h1>
+  </header>
+
+  <main>
+    <section class="barra_superior">
+      <div class="buscador">
+        <label for="busqueda">Buscar</label>
+        <div class="contenedor_del_buscador">
+          <input type="text" id="busqueda" placeholder="Escribe aquí...">
+          <button type="button"><img src="../img/lupa.png" alt="Buscar"></button>
+        </div>
+      </div>
+
+      <div class="botonera_superior">
+        <a class="botones_secundarios" href="../index.html">Volver atrás</a>
+        <a class="botones_secundarios" href="formulario_Notebooks.html">Agregar Notebook</a>
+      </div>
+    </section>
+
+    <section class="contenedor_tabla">
+      <h2>Notebooks</h2>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Número</th>
+            <th>Modelo</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Se cargan dinámicamente desde notebooks.php -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const tbody = document.querySelector(".tabla tbody");
+
+      fetch("../php/notebooks.php")
+        .then(response => response.text())
+        .then(data => {
+          tbody.innerHTML = data;
+        })
+        .catch(error => console.error("Error al cargar notebooks:", error));
+    });
+
+    function eliminarNotebook(id) {
+      if (confirm("¿Estás seguro de que deseas eliminar esta notebook?")) {
+        fetch("../php/eliminar/eliminar_notebook.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: id })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            alert("Notebook eliminada correctamente.");
+            location.reload();
+          } else {
+            alert("Error al eliminar la notebook: " + data.error);
+          }
+        })
+        .catch(error => console.error("Error al eliminar notebook:", error));
+      }
+    }
+
+    // Buscador dinámico
+    document.getElementById("busqueda").addEventListener("input", function () {
+      const filtro = this.value.toLowerCase();
+      const filas = document.querySelectorAll(".tabla tbody tr");
+      filas.forEach(fila => {
+        const textoFila = fila.textContent.toLowerCase();
+        fila.style.display = textoFila.includes(filtro) ? "" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+/*Formato general de las paginas*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #051d40;
+    color: #ffffff;
+    text-align: center;
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+}
+
+header{
+    background-color: #145da0;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 3px solid #ffffff;
+}
+
+header img{
+    width: 100px;
+    height: auto;
+}
+
+header h1{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+main p{
+    margin-top: 50px;
+    font-size: 10mm;
+    font-weight: bold;
+}
+
+.contenedor_botones{
+    margin-top: 45px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.botones{
+    background-color: #145da0;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    width: 260px;
+    height: 70px;
+}
+
+.botones img{
+    width: 55px;
+    height: auto;
+}
+
+.barra_superior{
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+}
+
+.botonera_superior{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.botones_secundarios{
+    background-color: #3d9bf1;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out;
+    display: inline-block;
+}
+
+/*Buscador*/
+
+.buscador{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.buscador label{
+    font-weight: 600;
+    font-size: 8mm;
+    color: #ffffff;
+}
+
+.contenedor_del_buscador{
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 40px;
+    padding: 6px 15px;
+    width: 500px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.contenedor_del_buscador input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    border-radius: 40px;
+    font-size: 1rem;
+}
+
+.contenedor_del_buscador button{
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor_del_buscador button img{
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/*Tablita con las cosas*/
+
+.contenedor_tabla{
+    background-color: #ffffff;
+    color: #000000;
+    width: 80%;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.contenedor_tabla h2{
+    font-size: 2rem;
+    font-family: "Fira Sans", sans-serif;
+    margin-bottom: 20px;
+}
+
+.tabla{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.tabla th, .tabla td{
+    padding: 12px 10px;
+    border-bottom: 1px solid #000000;
+}
+
+.tabla th {
+    font-weight: 700;
+}
+
+.tabla td {
+    font-weight: 500;
+}
+
+.boton_modificar{
+    background-color: #145da0;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 14px;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.boton_eliminar{
+    background-color: #d61515;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 14px;
+    cursor: pointer;
+}

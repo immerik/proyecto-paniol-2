@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar Material</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="../img/logo de la escuela.png" alt="Logo de la escuela">
+        <h1>Sistema Pañol</h1>
+    </header>
+
+    <main>
+        <section class="contenedor_tabla">
+            <h2>Modificar Material</h2>
+            <form action="../php/modificacion/modificar_material.php" method="POST" class="formulario">
+                <input type="hidden" id="id" name="id">
+
+                <label for="material">Material:</label>
+                <input type="text" id="material" name="material" required>
+
+                <label for="stock_material">Stock:</label>
+                <input type="number" id="stock_material" name="stock_material" required>
+
+                <label for="especificaciones">Especificaciones:</label>
+                <input type="text" id="especificaciones" name="especificaciones" required>
+
+                <button type="submit" class="botones_secundarios">Guardar Cambios</button>
+            </form>
+            <a class="botones_secundarios" href="pagina_Materiales.html">Volver atrás</a>
+        </section>
+    </main>
+
+    <script>
+        // Obtener parámetros de la URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const material = params.get('material');
+        const stock = params.get('stock_material');
+        const especificaciones = params.get('especificaciones');
+
+        // Prellenar el formulario con los datos del material
+        document.getElementById('id').value = id;
+        document.getElementById('material').value = material;
+        document.getElementById('stock_material').value = stock;
+        document.getElementById('especificaciones').value = especificaciones;
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header>
+    <img src="../img/logo de la escuela.png" alt="Logo de la escuela">
+    <h1>Sistema Pañol</h1>
+  </header>
+
+  <main>
+    <section class="barra_superior">
+      <div class="buscador">
+        <label for="busqueda">Buscar</label>
+        <div class="contenedor_del_buscador">
+          <input type="text" id="busqueda" placeholder="Escribe aquí...">
+          <button type="button"><img src="../img/lupa.png" alt="Buscar"></button>
+        </div>
+      </div>
+
+      <div class="botonera_superior">
+        <a class="botones_secundarios" href="../index.html">Volver atrás</a>
+        <a class="botones_secundarios" href="formulario_Herramientas.html">Agregar Herramienta</a>
+      </div>
+    </section>
+
+    <section class="contenedor_tabla">
+      <h2>Herramientas</h2>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Stock</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Las filas se cargarán dinámicamente desde herramientas.php -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const tbody = document.querySelector(".tabla tbody");
+
+      // Cargar herramientas desde el servidor
+      fetch("../php/herramientas.php")
+        .then(response => response.text())
+        .then(data => {
+          tbody.innerHTML = data; // Insertar las filas generadas por PHP
+        })
+        .catch(error => console.error("Error al cargar herramientas:", error));
+    });
+
+    // Función para eliminar herramienta
+    function eliminarHerramienta(id) {
+        if (confirm("¿Estás seguro de que deseas eliminar esta herramienta?")) {
+            fetch("../php/eliminar/eliminar_herramienta.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ id: id })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Herramienta eliminada correctamente.");
+                        location.reload();
+                    } else {
+                        alert("Error al eliminar la herramienta: " + data.error);
+                    }
+                })
+                .catch(error => console.error("Error al eliminar herramienta:", error));
+        }
+    }
+  </script>
+
+</body>
+</html>

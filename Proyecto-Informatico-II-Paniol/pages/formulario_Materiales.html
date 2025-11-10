@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Material</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="../img/logo de la escuela.png" alt="Logo de la escuela">
+        <h1>Sistema Pañol</h1>
+    </header>
+
+    <main>
+        <section class="contenedor_tabla">
+            <h2>Agregar Material</h2>
+            <form action="../php/insercion/agregar_material.php" method="POST" class="formulario">
+                <label for="material">Material:</label>
+                <input type="text" id="material" name="material" required>
+
+                <label for="stock_material">Stock:</label>
+                <input type="number" id="stock_material" name="stock_material" required>
+
+                <label for="especificaciones">Especificaciones:</label>
+                <input type="text" id="especificaciones" name="especificaciones">
+
+                <button type="submit" class="botones_secundarios">Agregar Material</button>
+            </form>
+            <a class="botones_secundarios" href="pagina_Materiales.html">Volver atrás</a>
+        </section>
+    </main>
+</body>
+</html>
